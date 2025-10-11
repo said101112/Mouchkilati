@@ -65,8 +65,7 @@ export const login = async (req, res) => {
       true,
       'Connexion réussie',
       {
-        user: userData,
-        token
+        user: userData
       }
     ));
 

@@ -1,30 +1,6 @@
 import mongoose from 'mongoose';
 
-const subCategorySchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-    trim: true
-  },
-  name_ar: {
-    type: String,
-    required: true,
-    trim: true
-  },
-  severity: {
-    type: String,
-    enum: ['low', 'medium', 'high', 'critical'],
-    default: 'medium'
-  },
-  estimatedResolutionTime: {
-    type: Number,
-    default: 7
-  },
-  isActive: {
-    type: Boolean,
-    default: true
-  }
-});
+
 
 const categorySchema = new mongoose.Schema({
   name: {
@@ -49,7 +25,6 @@ const categorySchema = new mongoose.Schema({
     type: String,
     default: '#000000'
   },
-  subCategories: [subCategorySchema],
   isActive: {
     type: Boolean,
     default: true

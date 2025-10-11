@@ -45,7 +45,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           {/* Logo matching design exactly */}
           <div className="flex items-center gap-3 mb-12">
-            <img src="/mouchkilati-logo-geometric-pattern-red-green.jpg" alt="Logo" className="w-12 h-12" />
+            <img src="mouchkilati-logo-removebg-preview.png" width={100} height={35} alt="" />
             <h1 className="text-3xl font-bold text-[#00a86b]">Mouchkilati</h1>
           </div>
 
@@ -124,7 +124,7 @@ export default function LoginPage() {
       <div className="hidden lg:flex lg:w-1/2 bg-white items-center justify-center p-12">
         <div className="max-w-lg">
           <img
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-feKUbkCGP6SkxP0vbYGmlWXpj3i9l2.png"
+            src="login.jpg"
             alt="Login Illustration"
             className="w-full h-auto"
           />

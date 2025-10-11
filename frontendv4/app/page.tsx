@@ -10,9 +10,7 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="relative group">
-              <div className="w-8 h-8 bg-[#00a86b] rounded-xl flex items-center justify-center shadow-lg shadow-[#00a86b]/30 transition-transform duration-300 group-hover:scale-110">
-                <div className="w-5 h-5 border-2 border-white rotate-45"></div>
-              </div>
+              <img src="mouchkilati-logo-removebg-preview.png" width={65} height={35} alt="" />
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-[#00a86b] to-[#00a86b]/80 bg-clip-text text-transparent">
               Mouchkilati
