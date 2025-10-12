@@ -1,10 +1,5 @@
 {
-<<<<<<< HEAD
-  "/_error": "pages/_error.js",
-  "/_app": "pages/_app.js",
-=======
   "/_app": "pages/_app.js",
   "/_error": "pages/_error.js",
->>>>>>> 8f80bb3760f8ccc7b017aa19dad9a34cb0108413
   "/_document": "pages/_document.js"
 }
