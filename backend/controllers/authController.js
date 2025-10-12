@@ -66,7 +66,8 @@ export const login = async (req, res) => {
       'Connexion réussie',
       {
         user: userData,
-        token
+        token,
+        redirectTo: getRedirectPath(user.role)
       }
     ));
 
@@ -80,6 +81,19 @@ export const login = async (req, res) => {
   }
 };
 
+
+
+function getRedirectPath(role) {
+  switch (role) {
+    case 'superadmin':
+      return '/super-admin/dashboard';
+    case 'admin':
+      return '/admin/dashboard';
+    case 'user':
+    default:
+      return '/citoyen/dashboard';
+  }
+}
 export const getCurrentUser = async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('-password');

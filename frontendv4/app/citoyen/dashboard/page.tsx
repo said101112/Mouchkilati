@@ -59,7 +59,7 @@ export default function DashboardPage() {
               <Link href="/dashboard" className="text-gray-900 hover:text-[#00a86b] font-medium">
                 Dashboard
               </Link>
-              <Link href="/reports" className="text-gray-600 hover:text-[#00a86b]">
+              <Link href="/citoyen/signalements" className="text-gray-600 hover:text-[#00a86b]">
                 Reports
               </Link>
               <Link href="/community" className="text-gray-600 hover:text-[#00a86b]">

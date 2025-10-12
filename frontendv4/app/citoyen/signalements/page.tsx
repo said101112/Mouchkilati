@@ -77,7 +77,7 @@ export default function NewReportPage() {
               <span className="font-medium">Retour au Dashboard</span>
             </Link>
             <div className="flex items-center gap-3">
-              <img src="/placeholder.svg?height=32&width=32" alt="Logo" className="w-8 h-8" />
+              <img src="logo.png" alt="Logo" className="w-8 h-8" />
               <h1 className="text-xl font-bold text-[#00a86b]">Mouchkilati</h1>
             </div>
           </div>

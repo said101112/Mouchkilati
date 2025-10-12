@@ -11,33 +11,71 @@ export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [rememberMe, setRememberMe] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState("")
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault()
+  setError("")
+  setIsLoading(true)
 
-  const handleSubmit =async (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log("Login:", { email, password, rememberMe })
-    try{
-      const res = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email, password
-        })
-      });
+  try {
+    const res = await fetch('http://localhost:5000/api/auth/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email, 
+        password
+      })
+    })
 
-      if (res.ok) {
-        const result=await res.json();
-        console.log(result);
-        console.log("Connexion Reussite !");
+    const result = await res.json()
+
+    if (res.ok && result.success) {
+      console.log("Connexion Réussie !", result)
+      
+      // Stocker le token dans le localStorage
+      localStorage.setItem('token', result.data.token)
+      
+      // Stocker les informations utilisateur
+      localStorage.setItem('user', JSON.stringify(result.data.user))
+      
+      console.log("Token stocké:", result.data.token)
+      console.log("Utilisateur stocké:", result.data.user)
+      
+      // Redirection automatique basée sur le rôle
+      if (result.data.redirectTo) {
+        console.log("Redirection vers:", result.data.redirectTo)
+        window.location.href = result.data.redirectTo
       } else {
-        const error = await res.json();
-        console.error("Erreur d'inscription:", error)
+        // Fallback si redirectTo n'est pas fourni
+        const userRole = result.data.user.role
+        let redirectPath = '4' // Par défaut
+        
+        if (userRole === 'admin' || userRole === 'superadmin') {
+          redirectPath = '/admin/dashboard'
+        } else if (userRole === 'superadmin') {
+          redirectPath = '/super-admin/dashboard'
+        }
+        
+        console.log("Redirection fallback vers:", redirectPath)
+        window.location.href = redirectPath
       }
-    }catch (error) {
-      console.error("Erreur réseau:", error)
+      
+    } else {
+      // Gestion des erreurs
+      const errorMessage = result.message || "Email ou mot de passe incorrect"
+      setError(errorMessage)
+      console.error("Erreur de connexion:", errorMessage)
     }
+  } catch (error) {
+    console.error("Erreur réseau:", error)
+    setError("Erreur de connexion. Veuillez réessayer.")
+  } finally {
+    setIsLoading(false)
   }
+}
 
   return (
     <div className="min-h-screen flex">
@@ -45,7 +83,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           {/* Logo matching design exactly */}
           <div className="flex items-center gap-3 mb-12">
-            <img src="/mouchkilati-logo-geometric-pattern-red-green.jpg" alt="Logo" className="w-12 h-12" />
+            <img src="mouchkilati-logo-removebg-preview.png" width={100} height={35} alt="" />
             <h1 className="text-3xl font-bold text-[#00a86b]">Mouchkilati</h1>
           </div>
 
@@ -124,7 +162,7 @@ export default function LoginPage() {
       <div className="hidden lg:flex lg:w-1/2 bg-white items-center justify-center p-12">
         <div className="max-w-lg">
           <img
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-feKUbkCGP6SkxP0vbYGmlWXpj3i9l2.png"
+            src="login.jpg"
             alt="Login Illustration"
             className="w-full h-auto"
           />
