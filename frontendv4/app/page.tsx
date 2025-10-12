@@ -1,3 +1,4 @@
+'use client';
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Users, Award, TrendingUp, MapPin, Bell, Shield, Sparkles, Target, Zap } from "lucide-react"

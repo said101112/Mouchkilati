@@ -1,51 +1,56 @@
-import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom' // ← Changez ceci
+// components/ProtectedRoute.tsx
+'use client';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 interface ProtectedRouteProps {
-  children: React.ReactNode
-  allowedRoles: string[]
+  children: React.ReactNode;
+  allowedRoles: string[];
 }
 
 export default function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) {
-  const [isAuthorized, setIsAuthorized] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
-  const navigate = useNavigate() // ← Utilisez useNavigate au lieu de useRouter
+  const [isAuthorized, setIsAuthorized] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
+    // S'assurer qu'on est côté client
+    if (typeof window === 'undefined') return;
+
     const checkAuth = () => {
       try {
-        const token = localStorage.getItem('token')
-        const userData = localStorage.getItem('user')
+        const token = localStorage.getItem('token');
+        const userData = localStorage.getItem('user');
         
         if (!token || !userData) {
-          navigate('/login')
-          return
+          router.push('/login');
+          return;
         }
 
-        const user = JSON.parse(userData)
+        const user = JSON.parse(userData);
         
         if (!allowedRoles.includes(user.role)) {
           if (user.role === 'user') {
-            navigate('/citoyen/dashboard')
+            router.push('/citoyen/dashboard');
           } else if (user.role === 'admin') {
-            navigate('/admin/dashboard')
+            router.push('/admin/dashboard');
           } else if (user.role === 'superadmin') {
-            navigate('/super-admin/dashboard')
+            router.push('/super-admin/dashboard');
           }
-          return
+          return;
         }
 
-        setIsAuthorized(true)
+        setIsAuthorized(true);
       } catch (error) {
-        console.error('Erreur de vérification d\'authentification:', error)
-        navigate('/login')
+        console.error('Erreur de vérification d\'authentification:', error);
+        router.push('/login');
       } finally {
-        setIsLoading(false)
+        setIsLoading(false);
       }
-    }
+    };
 
-    checkAuth()
-  }, [allowedRoles, navigate])
+    checkAuth();
+  }, [allowedRoles, router]);
 
   if (isLoading) {
     return (
@@ -55,8 +60,8 @@ export default function ProtectedRoute({ children, allowedRoles }: ProtectedRout
           <p className="text-gray-600">Vérification des autorisations...</p>
         </div>
       </div>
-    )
+    );
   }
 
-  return isAuthorized ? <>{children}</> : null
+  return isAuthorized ? <>{children}</> : null;
 }
