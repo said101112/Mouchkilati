@@ -1,3 +1,11 @@
 {
+<<<<<<< HEAD
   "/_not-found/page": "app/_not-found/page.js"
+=======
+  "/_not-found/page": "app/_not-found/page.js",
+  "/page": "app/page.js",
+  "/login/page": "app/login/page.js",
+  "/register/page": "app/register/page.js",
+  "/dashboard/page": "app/dashboard/page.js"
+>>>>>>> 8f80bb3760f8ccc7b017aa19dad9a34cb0108413
 }
