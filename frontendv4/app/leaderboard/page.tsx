@@ -5,7 +5,7 @@ import { ArrowRight, Users, Award, TrendingUp, MapPin, Bell, Shield, Sparkles, T
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
+      
       <header className="bg-background/90 backdrop-blur-xl border-b border-border/40 sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
